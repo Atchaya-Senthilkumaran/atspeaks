@@ -203,7 +203,7 @@ export default function SalesInternPage() {
           <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-3">
             <div className="bg-white/15 backdrop-blur-md border border-white/25 rounded-2xl px-5 py-3.5">
               <p className="text-xl sm:text-2xl font-extrabold text-white">
-                ₹5,000 - ₹2,00,000
+                ₹5,000 - ₹1,00,000
               </p>
               <p className="text-xs text-white/85 font-medium">
                 Performance-Based Stipend Potential
@@ -341,7 +341,7 @@ export default function SalesInternPage() {
 
         <div className="inline-block bg-white rounded-2xl border border-slate-200 shadow-md px-8 py-5 my-2">
           <p className="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-[#1f3492] to-[#c8348f] bg-clip-text text-transparent">
-            ₹5,000 - ₹2,00,000
+            ₹5,000 - ₹1,00,000
           </p>
           <p className="mt-1 text-sm font-semibold text-slate-600">
             Performance-Based Stipend Potential

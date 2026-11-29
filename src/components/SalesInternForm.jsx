@@ -45,7 +45,7 @@ const CALL_COMFORT_OPTIONS = [
 ];
 
 const HOURS_OPTIONS = ["1-2 hours", "2-4 hours", "4-6 hours", "6+ hours"];
-const DURATION_OPTIONS = ["1 month", "2 months", "3 months", "6 months"];
+const DURATION_OPTIONS = ["1 month", "2 months", "3 months"];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_DIGITS = (v = "") => String(v).replace(/\D/g, "");
@@ -746,78 +746,40 @@ export default function SalesInternForm({ onSuccess }) {
         {/* STEP 4: Experience and Skills */}
         {step === 4 && (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-1.5">
-                  1. Do you have previous experience in sales, marketing or business development?{" "}
-                  <span className="text-[#c8348f]">*</span>
-                </label>
-                <div className="flex gap-3">
-                  {["Yes", "No"].map((opt) => (
-                    <label
-                      key={opt}
-                      className={`flex-1 flex items-center justify-center py-2.5 px-4 rounded-xl border cursor-pointer text-sm font-medium transition-all ${
-                        experienceAndSkills.hasPreviousSalesExperience === opt
-                          ? "border-[#1f3492] bg-[#1f3492]/10 text-[#1f3492]"
-                          : "border-slate-300 hover:border-slate-400"
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="hasPreviousSalesExperience"
-                        value={opt}
-                        checked={experienceAndSkills.hasPreviousSalesExperience === opt}
-                        onChange={(e) => {
-                          clearFieldError("hasPreviousSalesExperience");
-                          setExperienceAndSkills({
-                            ...experienceAndSkills,
-                            hasPreviousSalesExperience: e.target.value
-                          });
-                        }}
-                        className="sr-only"
-                      />
-                      {opt}
-                    </label>
-                  ))}
-                </div>
-                {renderError("hasPreviousSalesExperience")}
+            <div>
+              <label className="block text-sm font-semibold text-slate-700 mb-1.5">
+                1. Do you have previous experience in sales, marketing or business development?{" "}
+                <span className="text-[#c8348f]">*</span>
+              </label>
+              <div className="flex gap-3 max-w-md">
+                {["Yes", "No"].map((opt) => (
+                  <label
+                    key={opt}
+                    className={`flex-1 flex items-center justify-center py-2.5 px-4 rounded-xl border cursor-pointer text-sm font-medium transition-all ${
+                      experienceAndSkills.hasPreviousSalesExperience === opt
+                        ? "border-[#1f3492] bg-[#1f3492]/10 text-[#1f3492]"
+                        : "border-slate-300 hover:border-slate-400"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="hasPreviousSalesExperience"
+                      value={opt}
+                      checked={experienceAndSkills.hasPreviousSalesExperience === opt}
+                      onChange={(e) => {
+                        clearFieldError("hasPreviousSalesExperience");
+                        setExperienceAndSkills({
+                          ...experienceAndSkills,
+                          hasPreviousSalesExperience: e.target.value
+                        });
+                      }}
+                      className="sr-only"
+                    />
+                    {opt}
+                  </label>
+                ))}
               </div>
-
-              <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-1.5">
-                  3. Have you worked as a campus ambassador, community lead or student representative?{" "}
-                  <span className="text-[#c8348f]">*</span>
-                </label>
-                <div className="flex gap-3">
-                  {["Yes", "No"].map((opt) => (
-                    <label
-                      key={opt}
-                      className={`flex-1 flex items-center justify-center py-2.5 px-4 rounded-xl border cursor-pointer text-sm font-medium transition-all ${
-                        experienceAndSkills.workedAsAmbassador === opt
-                          ? "border-[#1f3492] bg-[#1f3492]/10 text-[#1f3492]"
-                          : "border-slate-300 hover:border-slate-400"
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="workedAsAmbassador"
-                        value={opt}
-                        checked={experienceAndSkills.workedAsAmbassador === opt}
-                        onChange={(e) => {
-                          clearFieldError("workedAsAmbassador");
-                          setExperienceAndSkills({
-                            ...experienceAndSkills,
-                            workedAsAmbassador: e.target.value
-                          });
-                        }}
-                        className="sr-only"
-                      />
-                      {opt}
-                    </label>
-                  ))}
-                </div>
-                {renderError("workedAsAmbassador")}
-              </div>
+              {renderError("hasPreviousSalesExperience")}
             </div>
 
             <div>
@@ -839,6 +801,42 @@ export default function SalesInternForm({ onSuccess }) {
                 className={inputClass("previousPromotionDetails")}
               />
               {renderError("previousPromotionDetails")}
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-slate-700 mb-1.5">
+                3. Have you worked as a campus ambassador, community lead or student representative?{" "}
+                <span className="text-[#c8348f]">*</span>
+              </label>
+              <div className="flex gap-3 max-w-md">
+                {["Yes", "No"].map((opt) => (
+                  <label
+                    key={opt}
+                    className={`flex-1 flex items-center justify-center py-2.5 px-4 rounded-xl border cursor-pointer text-sm font-medium transition-all ${
+                      experienceAndSkills.workedAsAmbassador === opt
+                        ? "border-[#1f3492] bg-[#1f3492]/10 text-[#1f3492]"
+                        : "border-slate-300 hover:border-slate-400"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="workedAsAmbassador"
+                      value={opt}
+                      checked={experienceAndSkills.workedAsAmbassador === opt}
+                      onChange={(e) => {
+                        clearFieldError("workedAsAmbassador");
+                        setExperienceAndSkills({
+                          ...experienceAndSkills,
+                          workedAsAmbassador: e.target.value
+                        });
+                      }}
+                      className="sr-only"
+                    />
+                    {opt}
+                  </label>
+                ))}
+              </div>
+              {renderError("workedAsAmbassador")}
             </div>
 
             <div>

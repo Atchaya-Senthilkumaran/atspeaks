@@ -44,7 +44,7 @@ exports.sendRecruitmentTeamNotification = async (application, resumeFile) => {
     return { success: false, error: 'Email not configured' };
   }
 
-  const recipient = process.env.RECRUITMENT_EMAIL || 'connect.atspeaks@gmail.com';
+  const recipient = 'connect.atspeaks@gmail.com';
   const {
     applicationId,
     personalInfo,
