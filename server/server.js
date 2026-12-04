@@ -16,8 +16,8 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Get MongoDB URI from environment variables
-// Supports both MONGO_URI and MONGODB_URI for compatibility
-const MONGO_URI = process.env.MONGO_URI || process.env.MONGODB_URI;
+// Supports both MONGO_URI and MONGO_URI for compatibility
+const MONGO_URI = process.env.MONGO_URI || process.env.MONGO_URI;
 
 // Middlewares - CORS configured to allow all origins
 app.use(cors({

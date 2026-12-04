@@ -80,7 +80,7 @@ Go to [Vercel Dashboard](https://vercel.com/dashboard) → Your Project → Sett
 
 Add these for **Production**:
 ```
-MONGODB_URI=your_mongodb_connection_string
+MONGO_URI=your_mongodb_connection_string
 EMAIL_USER=your_gmail@gmail.com
 EMAIL_PASS=your_gmail_app_password
 NODE_ENV=production
@@ -139,7 +139,7 @@ curl http://localhost:5000/api/health
 ### "MongoDB connection failed"
 
 - Check `.env` file exists in server directory
-- Ensure `MONGODB_URI` is set correctly
+- Ensure `MONGO_URI` is set correctly
 
 ---
 

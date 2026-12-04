@@ -30,7 +30,7 @@ After deployment, go to your Vercel dashboard and make sure these environment va
 4. Make sure these are set for **Production**:
 
 ```
-MONGODB_URI=mongodb+srv://atspeaks_db_user:Atspeaks%232819@cluster0.9b27gax.mongodb.net/atspeaks?retryWrites=true&w=majority
+MONGO_URI=mongodb+srv://atspeaks_db_user:Atspeaks%232819@cluster0.9b27gax.mongodb.net/atspeaks?retryWrites=true&w=majority
 
 EMAIL_USER=connect.atspeaks@gmail.com
 

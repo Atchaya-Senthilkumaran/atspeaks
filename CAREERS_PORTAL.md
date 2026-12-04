@@ -143,7 +143,7 @@ Create or edit `server/.env`:
 
 ```env
 # MongoDB Connection (MongoDB Atlas in production or mongodb://127.0.0.1:27017/atspeaks in development)
-MONGODB_URI=mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/atspeaks?retryWrites=true&w=majority
+MONGO_URI=mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/atspeaks?retryWrites=true&w=majority
 
 # Nodemailer Email Configuration
 # Note: Use a 16-character Gmail App Password with 2FA enabled

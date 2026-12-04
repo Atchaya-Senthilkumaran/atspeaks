@@ -7,9 +7,9 @@ const path = require('path');
 const importEvents = async () => {
   try {
     // Connect to MongoDB
-    const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
+    const uri = process.env.MONGO_URI || process.env.MONGO_URI;
     if (!uri) {
-      throw new Error('MONGODB_URI is not defined in .env file');
+      throw new Error('MONGO_URI is not defined in .env file');
     }
     
     await mongoose.connect(uri);

@@ -22,7 +22,7 @@ cd "C:\Users\atcha\OneDrive\Desktop\AT Speaks\atspeaks\server"
 
 # Make sure you have a .env file with MongoDB URI
 # Create .env file if it doesn't exist:
-echo MONGODB_URI=your_mongodb_connection_string > .env
+echo MONGO_URI=your_mongodb_connection_string > .env
 echo EMAIL_USER=your_gmail@gmail.com >> .env
 echo EMAIL_PASS=your_gmail_app_password >> .env
 
@@ -91,7 +91,7 @@ https://your-backend-xxxx.vercel.app
 3. Go to Settings → Environment Variables
 4. Add these variables for **Production**:
    ```
-   MONGODB_URI=your_mongodb_connection_string
+   MONGO_URI=your_mongodb_connection_string
    EMAIL_USER=your_gmail@gmail.com
    EMAIL_PASS=your_gmail_app_password
    NODE_ENV=production
