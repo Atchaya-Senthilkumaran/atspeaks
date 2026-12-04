@@ -58,12 +58,12 @@ It also provides an authenticated **Admin Application Management Portal** to rev
 
 ### 4.1. Public Recruitment Page (`SalesInternPage.jsx`)
 Implements all 10 sections defined in the developer brief:
-1. **Hero Section:** "WE'RE HIRING", main heading, subheading, 4 key highlight badges (Remote, Flexible, Performance-Based, Freshers Welcome), earning potential badge (`₹5,000 - ₹2,00,000`), and smooth-scroll `APPLY NOW` CTA.
+1. **Hero Section:** "WE'RE HIRING", main heading, subheading, 4 key highlight badges (Remote, Flexible, Performance-Based, Freshers Welcome), earning potential badge (`₹5,000 - ₹1,00,000`), and smooth-scroll `APPLY NOW` CTA.
 2. **About the Opportunity:** EdTech platform mission and value proposition.
 3. **What You'll Do:** 6 interactive cards for Lead Generation, Student Outreach, Program Promotion, Sales & Conversions, Relationship Building, and Performance Tracking.
 4. **What You'll Gain:** 7 core learning and career benefits.
 5. **Who Can Apply:** Target audience criteria with "Prior sales experience is not mandatory" note.
-6. **Compensation & Earning Potential:** Clean banner emphasizing `₹5,000 - ₹2,00,000` stipend potential and explicitly noting that actual earnings vary and are not guaranteed. (Internal commission structure is strictly kept private).
+6. **Compensation & Earning Potential:** Clean banner emphasizing `₹5,000 - ₹1,00,000` stipend potential and explicitly noting that actual earnings vary and are not guaranteed. (Internal commission structure is strictly kept private).
 7. **Internship Details:** Clean grid displaying Position, Department, Work Mode, Duration, Location, Compensation, Openings, and Experience.
 8. **Application Process:** 4-step workflow visual (Submit Application → Application Screening → Interview / Discussion → Selection & Onboarding).
 9. **Frequently Asked Questions (FAQ):** Accordion answering top 6 candidate questions.
@@ -83,7 +83,7 @@ Features a responsive progress bar, step navigation pills, per-step validation, 
   3. If a student says the fee is too expensive, how would you respond?
   4. Cold-call and follow-up comfort level (Very Comfortable, Moderately Comfortable, Willing to Learn).
   5. Why do you think you would be a good fit for AT Speaks?
-- **Step 6: Availability & Commitment:** Hours available per day (1-2h, 2-4h, 4-6h, 6+h), Days available per week, Preferred duration (1, 2, 3, 6 months), Earliest joining date, Comfortable working independently (Yes/No), Comfortable with performance-based earnings (Yes/No).
+- **Step 6: Availability & Commitment:** Hours available per day (1-2h, 2-4h, 4-6h, 6+h), Days available per week, Preferred duration (1, 2, 3 months), Earliest joining date, Comfortable working independently (Yes/No), Comfortable with performance-based earnings (Yes/No).
 - **Step 7: Resume & Declaration:** 
   - Mandatory PDF resume upload (up to 5 MB).
   - Optional certificates upload (PDF/PNG/JPG up to 5 MB).
