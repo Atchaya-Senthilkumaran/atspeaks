@@ -1,11 +1,9 @@
 @import './animations.css';
+@import './responsive.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Import responsive styles - must be before other CSS rules */
-@import './responsive.css';
 /* Custom Cursor - Gradient Arrow */
 * {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231f3492'/%3E%3Cstop offset='100%25' stop-color='%23c8348f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 2L20 12L12 14L10 22L4 2Z' fill='url(%23g)' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") 4 2, auto;
@@ -74,6 +72,21 @@ body > * {
 /* Keep the global page control out of event-detail overlays. */
 body.event-details-open [data-scroll-to-top] {
   display: none;
+}
+
+/* Subtle dark scrollbar for ATS sidebar */
+.ats-sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.ats-sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.ats-sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+.ats-sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
 }
 
 /* Fix for any grid or flex containers */

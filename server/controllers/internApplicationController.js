@@ -4,6 +4,7 @@ const mongoose = require('mongoose');
 const InternApplication = require('../models/InternApplication');
 const {
   uploadApplicationFile,
+  getMongoStoredFile,
   getLocalFilePath,
   getSignedCloudinaryUrl
 } = require('../services/cloudinaryService');
@@ -188,7 +189,7 @@ exports.submitApplication = async (req, res) => {
     if (
       !['1-2 hours', '2-4 hours', '4-6 hours', '6+ hours'].includes(hoursPerDay) ||
       !daysPerWeek ||
-      !['1 month', '2 months', '3 months', '6 months'].includes(preferredDuration) ||
+      !['1 month', '2 months', '3 months'].includes(preferredDuration) ||
       !earliestJoiningDate ||
       !['Yes', 'No'].includes(comfortableIndependent) ||
       !['Yes', 'No'].includes(comfortablePerformanceBased)
@@ -237,11 +238,15 @@ exports.submitApplication = async (req, res) => {
       });
     }
 
-    // Duplicate submission prevention
+    // Duplicate submission prevention (email or mobile number)
+    const escapedMobileDigits = mobileDigits.slice(-10).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const existing = await InternApplication.findOne({
       $or: [
         { 'personalInfo.email': email },
-        { 'personalInfo.mobileNumber': mobileNumber }
+        { 'personalInfo.mobileNumber': mobileNumber },
+        ...(escapedMobileDigits.length === 10
+          ? [{ 'personalInfo.mobileNumber': new RegExp(`${escapedMobileDigits}$`) }]
+          : [])
       ]
     }).select('applicationId personalInfo.email');
 
@@ -416,7 +421,8 @@ exports.listApplications = async (req, res) => {
         { applicationId: regex },
         { 'personalInfo.fullName': regex },
         { 'personalInfo.email': regex },
-        { 'personalInfo.mobileNumber': regex }
+        { 'personalInfo.mobileNumber': regex },
+        { 'education.collegeName': regex }
       ];
     }
 
@@ -506,10 +512,41 @@ exports.updateApplicationStatus = async (req, res) => {
   }
 };
 
-// GET /api/intern-applications/:id/file?type=resume|certificates (Admin)
+// PATCH /api/intern-applications/:id/notes (Admin)
+exports.updateApplicationNotes = async (req, res) => {
+  try {
+    const adminNotes = sanitizeString(req.body?.adminNotes, 4000);
+    const application = await InternApplication.findOneAndUpdate(
+      {
+        $or: [
+          { applicationId: req.params.id },
+          ...(mongoose.isValidObjectId(req.params.id) ? [{ _id: req.params.id }] : [])
+        ]
+      },
+      { adminNotes },
+      { new: true }
+    );
+
+    if (!application) {
+      return res.status(404).json({ success: false, message: 'Application not found.' });
+    }
+
+    return res.json({
+      success: true,
+      message: 'Notes saved successfully.',
+      data: application
+    });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: 'Failed to save notes.' });
+  }
+};
+
+// GET /api/intern-applications/:id/file?type=resume|certificates&inline=1 (Admin)
 exports.downloadApplicationFile = async (req, res) => {
   try {
     const fileType = req.query.type === 'certificates' ? 'certificates' : 'resume';
+    const isInline = req.query.inline === '1' || req.query.inline === 'true';
+
     const application = await InternApplication.findOne({
       $or: [
         { applicationId: req.params.id },
@@ -522,13 +559,30 @@ exports.downloadApplicationFile = async (req, res) => {
     }
 
     const fileMeta = application[fileType];
+    const fileName = encodeURIComponent(
+      fileMeta.originalName || `${application.applicationId}-${fileType}.pdf`
+    );
+    const disposition = isInline ? 'inline' : 'attachment';
 
     if (fileMeta.storageType === 'cloudinary') {
-      const signedUrl = getSignedCloudinaryUrl(fileMeta.publicId);
+      const signedUrl = getSignedCloudinaryUrl(fileMeta.publicId, fileMeta.originalName);
       if (signedUrl) {
         return res.redirect(signedUrl);
       }
       return res.redirect(fileMeta.url);
+    }
+
+    if (fileMeta.storageType === 'mongodb') {
+      const fileDoc = await getMongoStoredFile(application.applicationId, fileType);
+      if (!fileDoc || !fileDoc.data) {
+        return res.status(404).json({ success: false, message: 'Stored file not found in database.' });
+      }
+      const buffer = Buffer.isBuffer(fileDoc.data)
+        ? fileDoc.data
+        : Buffer.from(fileDoc.data.buffer || fileDoc.data);
+      res.setHeader('Content-Type', fileDoc.mimeType || fileMeta.mimeType || 'application/pdf');
+      res.setHeader('Content-Disposition', `${disposition}; filename="${fileName}"`);
+      return res.send(buffer);
     }
 
     const localPath = getLocalFilePath(fileMeta.publicId);
@@ -537,10 +591,7 @@ exports.downloadApplicationFile = async (req, res) => {
     }
 
     res.setHeader('Content-Type', fileMeta.mimeType || 'application/pdf');
-    res.setHeader(
-      'Content-Disposition',
-      `attachment; filename="${encodeURIComponent(fileMeta.originalName || `${application.applicationId}-${fileType}.pdf`)}"`
-    );
+    res.setHeader('Content-Disposition', `${disposition}; filename="${fileName}"`);
     return fs.createReadStream(localPath).pipe(res);
   } catch (error) {
     console.error('❌ Error downloading file:', error);
@@ -551,8 +602,24 @@ exports.downloadApplicationFile = async (req, res) => {
 // GET /api/intern-applications/export/csv (Admin)
 exports.exportApplicationsCsv = async (req, res) => {
   try {
-    const { status = '' } = req.query;
-    const filter = status && ALLOWED_STATUSES.includes(status) ? { status } : {};
+    const { status = '', search = '' } = req.query;
+    const filter = {};
+    if (status && ALLOWED_STATUSES.includes(status)) {
+      filter.status = status;
+    }
+    if (search && String(search).trim()) {
+      const escaped = String(search)
+        .trim()
+        .replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(escaped, 'i');
+      filter.$or = [
+        { applicationId: regex },
+        { 'personalInfo.fullName': regex },
+        { 'personalInfo.email': regex },
+        { 'personalInfo.mobileNumber': regex },
+        { 'education.collegeName': regex }
+      ];
+    }
     const applications = await InternApplication.find(filter).sort({ createdAt: -1 }).lean();
 
     const csvEscape = (val) => {
@@ -601,7 +668,8 @@ exports.exportApplicationsCsv = async (req, res) => {
       'Comfortable Independent',
       'Comfortable Performance-Based',
       'Resume File',
-      'Additional Info'
+      'Additional Info',
+      'Admin Notes'
     ];
 
     const rows = applications.map((app) =>
@@ -643,7 +711,8 @@ exports.exportApplicationsCsv = async (req, res) => {
         app.availability?.comfortableIndependent,
         app.availability?.comfortablePerformanceBased,
         app.resume?.originalName,
-        app.additionalInfo
+        app.additionalInfo,
+        app.adminNotes
       ]
         .map(csvEscape)
         .join(',')

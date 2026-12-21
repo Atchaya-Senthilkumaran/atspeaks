@@ -1,6 +1,5 @@
-const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
+const InternApplicationFile = require('../models/InternApplicationFile');
 
 const isCloudinaryConfigured = () => {
   return Boolean(
@@ -32,17 +31,24 @@ const uploadBufferToCloudinary = (buffer, options) => {
   });
 };
 
-const saveLocally = (file, folderName, applicationId) => {
-  const uploadDir = path.join(__dirname, '..', 'uploads', 'intern-applications', folderName);
-  fs.mkdirSync(uploadDir, { recursive: true });
-  const ext = path.extname(file.originalname || '') || '.pdf';
-  const safeBase = `${applicationId}-${crypto.randomBytes(4).toString('hex')}${ext}`;
-  const fullPath = path.join(uploadDir, safeBase);
-  fs.writeFileSync(fullPath, file.buffer);
+const saveToMongoDB = async (file, fileType, applicationId) => {
+  await InternApplicationFile.findOneAndUpdate(
+    { applicationId, fileType },
+    {
+      applicationId,
+      fileType,
+      originalName: file.originalname,
+      mimeType: file.mimetype,
+      size: file.size,
+      data: file.buffer
+    },
+    { upsert: true, new: true }
+  );
+
   return {
-    url: `local://${folderName}/${safeBase}`,
-    publicId: `${folderName}/${safeBase}`,
-    storageType: 'local',
+    url: `mongodb://${applicationId}/${fileType}`,
+    publicId: `${applicationId}/${fileType}`,
+    storageType: 'mongodb',
     originalName: file.originalname,
     mimeType: file.mimetype,
     size: file.size
@@ -50,35 +56,51 @@ const saveLocally = (file, folderName, applicationId) => {
 };
 
 /**
- * Upload an application file (resume or certificate) to Cloudinary if configured,
- * otherwise store in a private local uploads folder.
+ * Upload an application file (resume or certificate) to Cloudinary if configured;
+ * falls back to MongoDB binary storage so serverless deployments (Vercel) never fail
+ * with read-only filesystem errors.
  */
 exports.uploadApplicationFile = async (file, folderName, applicationId) => {
   if (!file) return null;
+  const fileType = folderName === 'certificates' ? 'certificates' : 'resume';
 
   if (isCloudinaryConfigured()) {
-    const result = await uploadBufferToCloudinary(file.buffer, {
-      folder: `atspeaks/intern-applications/${folderName}`,
-      public_id: `${applicationId}-${Date.now()}`,
-      resource_type: 'raw',
-      access_mode: 'authenticated'
-    });
+    try {
+      const result = await uploadBufferToCloudinary(file.buffer, {
+        folder: `atspeaks/intern-applications/${folderName}`,
+        public_id: `${applicationId}-${Date.now()}`,
+        resource_type: 'raw',
+        access_mode: 'authenticated'
+      });
 
-    return {
-      url: result.secure_url,
-      publicId: result.public_id,
-      storageType: 'cloudinary',
-      originalName: file.originalname,
-      mimeType: file.mimetype,
-      size: file.size
-    };
+      return {
+        url: result.secure_url,
+        publicId: result.public_id,
+        storageType: 'cloudinary',
+        originalName: file.originalname,
+        mimeType: file.mimetype,
+        size: file.size
+      };
+    } catch (cloudErr) {
+      console.warn(
+        '⚠️ Cloudinary upload failed, falling back to MongoDB file storage:',
+        cloudErr.message
+      );
+    }
   }
 
-  return saveLocally(file, folderName, applicationId);
+  return saveToMongoDB(file, fileType, applicationId);
 };
 
 /**
- * Resolve a local file path for authenticated admin download.
+ * Retrieve a stored file document from MongoDB.
+ */
+exports.getMongoStoredFile = async (applicationId, fileType) => {
+  return InternApplicationFile.findOne({ applicationId, fileType }).lean();
+};
+
+/**
+ * Resolve a legacy local file path for authenticated admin download.
  */
 exports.getLocalFilePath = (publicId) => {
   const safeRelative = path.normalize(publicId).replace(/^(\.\.(\/|\\|$))+/, '');
@@ -88,11 +110,12 @@ exports.getLocalFilePath = (publicId) => {
 /**
  * Generate a short-lived signed download URL for Cloudinary raw files.
  */
-exports.getSignedCloudinaryUrl = (publicId) => {
+exports.getSignedCloudinaryUrl = (publicId, originalName = '') => {
   if (!isCloudinaryConfigured()) return null;
   const cloudinary = getCloudinaryClient();
   const expiresAt = Math.floor(Date.now() / 1000) + 300; // 5 minutes
-  return cloudinary.utils.private_download_url(publicId, 'pdf', {
+  const ext = (path.extname(originalName).replace('.', '') || 'pdf').toLowerCase();
+  return cloudinary.utils.private_download_url(publicId, ext, {
     resource_type: 'raw',
     type: 'authenticated',
     expires_at: expiresAt

@@ -99,5 +99,6 @@ router.get('/', requireAdminAuth, internApplicationController.listApplications);
 router.get('/:id/file', requireAdminAuth, internApplicationController.downloadApplicationFile);
 router.get('/:id', requireAdminAuth, internApplicationController.getApplicationById);
 router.patch('/:id/status', requireAdminAuth, internApplicationController.updateApplicationStatus);
+router.patch('/:id/notes', requireAdminAuth, internApplicationController.updateApplicationNotes);
 
 module.exports = router;

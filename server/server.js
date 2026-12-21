@@ -13,6 +13,7 @@ const registrationRoutes = require('./routes/registrationRoutes');
 const internApplicationRoutes = require('./routes/internApplicationRoutes');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5000;
 
 // Get MongoDB URI from environment variables

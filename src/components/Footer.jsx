@@ -31,7 +31,7 @@ export default function Footer() {
       <div className="relative max-w-6xl mx-auto px-4 sm:px-5 md:px-6 pt-12 sm:pt-16 pb-4 sm:pb-5">
         {/* Mobile: Centered layout */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 sm:gap-6 md:gap-6 lg:gap-8 xl:gap-10 w-full text-center sm:text-left">
-          
+
           {/* Brand - Centered on mobile */}
           <div className="sm:col-span-2 md:col-span-1 flex flex-col items-center sm:items-start">
             <div className="relative">
@@ -98,28 +98,28 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 sm:space-y-2.5 md:space-y-3 text-slate-600 text-xs sm:text-sm md:text-sm">
               <li>
-                <a href="#home" className="group inline-flex items-center gap-2 hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">
+                <Link to="/#home" className="group inline-flex items-center gap-2 hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">
                   <span className="w-1 h-1 rounded-full bg-[#c8348f] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                   Home
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#events" className="group inline-flex items-center gap-2 hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">
+                <Link to="/#events" className="group inline-flex items-center gap-2 hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">
                   <span className="w-1 h-1 rounded-full bg-[#c8348f] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                   Events
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#services" className="group inline-flex items-center gap-2 hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">
+                <Link to="/#services" className="group inline-flex items-center gap-2 hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">
                   <span className="w-1 h-1 rounded-full bg-[#c8348f] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                   Services
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#testimonials" className="group inline-flex items-center gap-2 hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">
+                <Link to="/#testimonials" className="group inline-flex items-center gap-2 hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">
                   <span className="w-1 h-1 rounded-full bg-[#c8348f] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                   Testimonials
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -132,22 +132,22 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 sm:space-y-2.5 md:space-y-3 text-slate-600 text-xs sm:text-sm md:text-sm">
               <li>
-                <a href="#about" className="group inline-flex items-center gap-2 hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">
+                <Link to="/#about" className="group inline-flex items-center gap-2 hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">
                   <span className="w-1 h-1 rounded-full bg-[#c8348f] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#community" className="group inline-flex items-center gap-2 hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">
+                <Link to="/#community" className="group inline-flex items-center gap-2 hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">
                   <span className="w-1 h-1 rounded-full bg-[#c8348f] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                   Community
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#founder" className="group inline-flex items-center gap-2 hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">
+                <Link to="/#founder" className="group inline-flex items-center gap-2 hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">
                   <span className="w-1 h-1 rounded-full bg-[#c8348f] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
                   Founder
-                </a>
+                </Link>
               </li>
               <li>
                 <Link to="/careers/sales-intern" className="group inline-flex items-center gap-2 text-[#c8348f] font-semibold hover:text-[#1f3492] transition-all duration-300 hover:translate-x-1">

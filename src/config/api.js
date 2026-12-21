@@ -1,17 +1,23 @@
 // API Configuration
-// Reads VITE_API_URL from .env when defined; falls back to local/production defaults.
+// Reads VITE_API_URL from .env when defined; protects production builds from accidental localhost URLs.
 
-const envApiUrl = typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_URL;
-const isDevelopment = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+const envApiUrl =
+  typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_API_URL
+    ? import.meta.env.VITE_API_URL.trim().replace(/\/+$/, '')
+    : '';
 
-// IMPORTANT: Update this with your deployed backend URL after deploying the server
-const PRODUCTION_API_URL = envApiUrl || 'https://atspeaksplease.vercel.app'; // ⚠️ This should be your BACKEND URL, not frontend URL
+const isDevelopment =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+
+const isEnvLocalhost = envApiUrl ? /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i.test(envApiUrl) : false;
+
+// Production backend URL on Vercel
+const PRODUCTION_API_URL =
+  envApiUrl && !isEnvLocalhost ? envApiUrl : 'https://atspeaksplease.vercel.app';
 const DEVELOPMENT_API_URL = envApiUrl || 'http://localhost:5000';
 
-const API_URL = envApiUrl || (isDevelopment ? DEVELOPMENT_API_URL : PRODUCTION_API_URL);
-
-console.log('🔗 API URL configured as:', API_URL);
-console.log('🌍 Environment:', isDevelopment ? 'Development' : 'Production');
+const API_URL = isDevelopment ? DEVELOPMENT_API_URL : PRODUCTION_API_URL;
 
 export const getApiUrl = () => {
   return API_URL;

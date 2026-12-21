@@ -4,7 +4,7 @@ const fileMetadataSchema = new mongoose.Schema(
   {
     url: { type: String, required: true },
     publicId: { type: String, default: '' },
-    storageType: { type: String, enum: ['cloudinary', 'local'], default: 'local' },
+    storageType: { type: String, enum: ['cloudinary', 'mongodb', 'local'], default: 'mongodb' },
     originalName: { type: String, required: true },
     mimeType: { type: String, required: true },
     size: { type: Number, required: true }
@@ -131,6 +131,13 @@ const internApplicationSchema = new mongoose.Schema(
       accurateInfo: { type: Boolean, required: true },
       understandPerformanceBased: { type: Boolean, required: true },
       agreeToContact: { type: Boolean, required: true }
+    },
+
+    // Admin review metadata
+    adminNotes: {
+      type: String,
+      trim: true,
+      default: ''
     },
 
     // Audit / Email status
