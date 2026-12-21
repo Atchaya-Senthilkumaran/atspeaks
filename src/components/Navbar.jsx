@@ -26,13 +26,13 @@ export default function Navbar() {
         : 'border-slate-200'
     }`}>
       <div className="mx-auto max-w-6xl px-3 sm:px-4 md:px-6 py-2 flex items-center justify-between w-full overflow-x-hidden relative">
-        <div className="flex items-center flex-shrink-0 animate-fade-in">
+        <Link to="/" className="flex items-center flex-shrink-0 animate-fade-in">
           <img
             src="/logo2.png"
             alt="AT Speaks Logo"
             className="h-[35px] w-[100px] sm:h-[45px] sm:w-[140px] md:h-[50px] md:w-[160px] lg:h-[60px] lg:w-[200px] object-contain hover:scale-105 transition-transform duration-300"
           />
-        </div>
+        </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-2 lg:gap-4 xl:gap-6 text-xs lg:text-sm font-medium flex-wrap justify-end animate-fade-in">
@@ -43,7 +43,10 @@ export default function Navbar() {
           <Link to="/#community" className="text-slate-700 hover:text-[#1f3492] hover:underline underline-offset-4 transition-all duration-300 whitespace-nowrap hover:scale-105">Community</Link>
           <Link to="/#testimonials" className="text-slate-700 hover:text-[#1f3492] hover:underline underline-offset-4 transition-all duration-300 whitespace-nowrap hover:scale-105">Testimonials</Link>
           <Link to="/#contact" className="text-slate-700 hover:text-[#1f3492] hover:underline underline-offset-4 transition-all duration-300 whitespace-nowrap hover:scale-105">Contact</Link>
-          <Link to="/careers/sales-intern" className="inline-flex items-center gap-1.5 text-[#c8348f] font-semibold hover:text-[#1f3492] hover:underline underline-offset-4 transition-all duration-300 whitespace-nowrap hover:scale-105">Careers<span className="px-1.5 py-0.5 text-[10px] font-bold uppercase bg-[#c8348f]/10 text-[#c8348f] rounded-full">Hiring</span></Link>
+          <Link to="/careers/sales-intern" className="inline-flex items-center gap-1.5 text-[#c8348f] font-semibold hover:text-[#1f3492] hover:underline underline-offset-4 transition-all duration-300 whitespace-nowrap hover:scale-105">
+            Careers
+            <span className="px-1.5 py-0.5 text-[10px] font-bold uppercase bg-[#c8348f]/10 text-[#c8348f] rounded-full">Hiring</span>
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
@@ -95,34 +98,34 @@ export default function Navbar() {
           <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[#1f3492]/5 to-[#c8348f]/5 rounded-full blur-2xl -z-10"></div>
 
           <nav className="flex flex-col px-4 py-3 space-y-3">
-            <a href="#home" onClick={handleLinkClick} className="group text-slate-700 hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
+            <Link to="/#home" onClick={handleLinkClick} className="group text-slate-700 hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
               <span className="w-1 h-1 rounded-full bg-[#c8348f] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
               Home
-            </a>
-            <a href="#about" onClick={handleLinkClick} className="group text-slate-700 hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
+            </Link>
+            <Link to="/#about" onClick={handleLinkClick} className="group text-slate-700 hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
               <span className="w-1 h-1 rounded-full bg-[#c8348f] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
               About
-            </a>
-            <a href="#events" onClick={handleLinkClick} className="group text-slate-700 hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
+            </Link>
+            <Link to="/#events" onClick={handleLinkClick} className="group text-slate-700 hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
               <span className="w-1 h-1 rounded-full bg-[#c8348f] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
               Events
-            </a>
-            <a href="#services" onClick={handleLinkClick} className="group text-slate-700 hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
+            </Link>
+            <Link to="/#services" onClick={handleLinkClick} className="group text-slate-700 hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
               <span className="w-1 h-1 rounded-full bg-[#c8348f] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
               Services
-            </a>
-            <a href="#community" onClick={handleLinkClick} className="group text-slate-700 hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
+            </Link>
+            <Link to="/#community" onClick={handleLinkClick} className="group text-slate-700 hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
               <span className="w-1 h-1 rounded-full bg-[#c8348f] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
               Community
-            </a>
-            <a href="#testimonials" onClick={handleLinkClick} className="group text-slate-700 hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
+            </Link>
+            <Link to="/#testimonials" onClick={handleLinkClick} className="group text-slate-700 hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
               <span className="w-1 h-1 rounded-full bg-[#c8348f] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
               Testimonials
-            </a>
-            <a href="#contact" onClick={handleLinkClick} className="group text-slate-700 hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
+            </Link>
+            <Link to="/#contact" onClick={handleLinkClick} className="group text-slate-700 hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
               <span className="w-1 h-1 rounded-full bg-[#c8348f] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
               Contact
-            </a>
+            </Link>
             <Link to="/careers/sales-intern" onClick={handleLinkClick} className="group text-[#c8348f] font-semibold hover:text-[#1f3492] py-2 border-b border-slate-100 transition-all duration-300 text-sm hover:translate-x-2 flex items-center gap-2">
               <span className="w-1 h-1 rounded-full bg-[#c8348f]"></span>
               Careers (Sales Intern)

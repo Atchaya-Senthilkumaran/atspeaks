@@ -13,11 +13,12 @@ const registrationRoutes = require('./routes/registrationRoutes');
 const internApplicationRoutes = require('./routes/internApplicationRoutes');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5000;
 
 // Get MongoDB URI from environment variables
-// Supports both MONGO_URI and MONGO_URI for compatibility
-const MONGO_URI = process.env.MONGO_URI || process.env.MONGO_URI;
+// Supports both MONGO_URI and MONGODB_URI for compatibility
+const MONGO_URI = process.env.MONGO_URI || process.env.MONGODB_URI;
 
 // Middlewares - CORS configured to allow all origins
 app.use(cors({

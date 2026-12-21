@@ -30,11 +30,12 @@ It also provides an authenticated **Admin Application Management Portal** to rev
 │   ├── middleware/
 │   │   └── adminAuth.js                 # JWT authentication for admin routes
 │   ├── models/
-│   │   └── InternApplication.js         # Mongoose schema for all 7 steps & candidate lifecycle
+│   │   ├── InternApplication.js         # Mongoose schema for all 7 steps & candidate lifecycle
+│   │   └── InternApplicationFile.js     # Mongoose binary storage fallback for resumes/certificates
 │   ├── routes/
 │   │   └── internApplicationRoutes.js   # Public & admin REST endpoints + rate limiters
 │   ├── services/
-│   │   ├── cloudinaryService.js         # Cloudinary file storage with authenticated signed URLs & local fallback
+│   │   ├── cloudinaryService.js         # Cloudinary storage with MongoDB serverless-safe fallback
 │   │   └── internEmailService.js        # HTML email templates for team and applicant notifications
 │   ├── .env.example                     # Reference environment variables
 │   └── server.js                        # Mounted route /api/intern-applications
@@ -103,11 +104,9 @@ Features a responsive progress bar, step navigation pills, per-step validation, 
 
 ### 4.4. Admin Portal (`AdminInternshipsPage.jsx`)
 - **Authentication:** Protected login requiring `ADMIN_USERNAME` and `ADMIN_PASSWORD`. Issues a signed 12-hour JWT.
-- **Status Counts & Filters:** Instant count badges for `Submitted`, `Under Review`, `Shortlisted`, `Interview Scheduled`, `Selected`, `Rejected`.
-- **Search:** Real-time search across candidate name, email, phone number, and Application ID.
-- **Candidate Details Modal:** View all answers from all 7 steps in a clean layout.
-- **Secure File Download:** Download candidate resume and certificates via authenticated endpoint.
-- **Status Updates:** Update candidate status dropdown on the fly.
+- **KPIs & Pipeline Funnel:** Live totals, screening backlog, shortlist conversion rate, and clickable stage pills (`Submitted`, `Under Review`, `Shortlisted`, `Interview Scheduled`, `Selected`, `Rejected`).
+- **Search, Sort & Pagination:** Real-time search across candidate name, email, phone number, college, and Application ID, plus sorting and paginated views (desktop table + mobile card list).
+- **Tabbed Candidate Evaluation Modal:** View Overview & Availability, Experience & Socials, Sales Assessment answers, inline PDF Resume Preview, Download Resume/Certificates, and save internal Recruiter Notes.
 - **CSV / Excel Export:** One-click export of filtered or all applications with UTF-8 BOM encoding for Excel compatibility.
 
 ---
@@ -121,8 +120,9 @@ Features a responsive progress bar, step navigation pills, per-step validation, 
 | `GET` | `/api/intern-applications` | List applications with search & status filters | Bearer JWT |
 | `GET` | `/api/intern-applications/:id` | Get single application details | Bearer JWT |
 | `PATCH` | `/api/intern-applications/:id/status` | Update candidate status | Bearer JWT |
-| `GET` | `/api/intern-applications/:id/file` | Secure download for resume or certificates | Bearer JWT / Query token |
-| `GET` | `/api/intern-applications/export/csv` | Download CSV of applications | Bearer JWT / Query token |
+| `PATCH` | `/api/intern-applications/:id/notes` | Save internal recruiter notes | Bearer JWT |
+| `GET` | `/api/intern-applications/:id/file` | Secure download or inline preview (`?inline=1`) | Bearer JWT / Query token |
+| `GET` | `/api/intern-applications/export/csv` | Download CSV of applications (respects filters) | Bearer JWT / Query token |
 
 ---
 
