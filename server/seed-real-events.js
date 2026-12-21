@@ -5,9 +5,9 @@ const Event = require("./models/Event");
 
 const seed = async () => {
   try {
-    const uri = process.env.MONGODB_URI || process.env.MONGO_URI;
+    const uri = process.env.MONGO_URI || process.env.MONGO_URI;
     if (!uri) {
-      throw new Error('MONGODB_URI or MONGO_URI not defined in .env');
+      throw new Error('MONGO_URI or MONGO_URI not defined in .env');
     }
     await connectDB(uri);
 

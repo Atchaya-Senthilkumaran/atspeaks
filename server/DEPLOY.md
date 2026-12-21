@@ -51,7 +51,7 @@ vercel --prod
 Set these in Vercel Dashboard (Settings → Environment Variables):
 
 ```env
-MONGODB_URI=your_mongodb_connection_string
+MONGO_URI=your_mongodb_connection_string
 NODE_ENV=production
 EMAIL_USER=your_gmail_address
 EMAIL_PASS=your_gmail_app_password
@@ -107,7 +107,7 @@ server/
 - **Solution**: Make sure `package.json` exists and run `npm install` locally first
 
 ### Issue: "MongoDB connection failed"
-- **Solution**: Check `MONGODB_URI` environment variable is set correctly in Vercel
+- **Solution**: Check `MONGO_URI` environment variable is set correctly in Vercel
 
 ### Issue: Still seeing fsPath error in VS Code
 - **Solution**:

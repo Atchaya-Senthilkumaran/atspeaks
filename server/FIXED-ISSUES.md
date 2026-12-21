@@ -97,7 +97,7 @@ That's it! The deployment should work now.
    - Settings → Environment Variables
    - Add these variables:
      ```
-     MONGODB_URI=your_mongodb_connection_string
+     MONGO_URI=your_mongodb_connection_string
      NODE_ENV=production
      EMAIL_USER=your_gmail_address
      EMAIL_PASS=your_gmail_app_password

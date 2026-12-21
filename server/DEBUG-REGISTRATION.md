@@ -99,7 +99,7 @@ If you see:
    (0=disconnected, 1=connected, 2=connecting, 3=disconnecting)
 ```
 
-**Solution**: Check `.env` file has correct `MONGODB_URI`
+**Solution**: Check `.env` file has correct `MONGO_URI`
 
 ### Issue 2: Data Not Saving
 
@@ -111,7 +111,7 @@ Error message: ...
 ```
 
 **Solutions**:
-1. MongoDB connection issue → Check MONGODB_URI
+1. MongoDB connection issue → Check MONGO_URI
 2. Validation error → Check Registration model schema
 3. Permission error → Check MongoDB user permissions
 

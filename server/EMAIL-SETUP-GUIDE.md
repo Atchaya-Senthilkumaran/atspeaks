@@ -129,7 +129,7 @@ node server.js
 
 ```env
 # MongoDB Configuration
-MONGODB_URI=mongodb+srv://atspeaks_db_user:password@cluster0.xxxxx.mongodb.net/atspeaks?retryWrites=true&w=majority
+MONGO_URI=mongodb+srv://atspeaks_db_user:password@cluster0.xxxxx.mongodb.net/atspeaks?retryWrites=true&w=majority
 
 # Email Configuration
 EMAIL_USER=connect.atspeaks@gmail.com
@@ -153,7 +153,7 @@ When deploying to Vercel:
    ```
    EMAIL_USER=connect.atspeaks@gmail.com
    EMAIL_PASS=your_16_char_app_password
-   MONGODB_URI=your_mongodb_uri
+   MONGO_URI=your_MONGO_URI
    NODE_ENV=production
    ```
 

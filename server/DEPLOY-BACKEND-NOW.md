@@ -46,7 +46,7 @@ https://atspeaks-backend-xxxxx.vercel.app
 5. Add these variables for **Production**:
 
 ```
-MONGODB_URI=mongodb+srv://atspeaks_db_user:Atspeaks%232819@cluster0.9b27gax.mongodb.net/atspeaks?retryWrites=true&w=majority
+MONGO_URI=mongodb+srv://atspeaks_db_user:Atspeaks%232819@cluster0.9b27gax.mongodb.net/atspeaks?retryWrites=true&w=majority
 
 EMAIL_USER=connect.atspeaks@gmail.com
 

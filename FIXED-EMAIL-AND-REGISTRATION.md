@@ -73,7 +73,7 @@ EMAIL_PASS=abcdefghijklmnop
 **Complete .env file should look like**:
 ```env
 # MongoDB Configuration
-MONGODB_URI=mongodb+srv://atspeaks_db_user:Atspeaks%232819@cluster0.9b27gax.mongodb.net/atspeaks?retryWrites=true&w=majority
+MONGO_URI=mongodb+srv://atspeaks_db_user:Atspeaks%232819@cluster0.9b27gax.mongodb.net/atspeaks?retryWrites=true&w=majority
 
 # Email Configuration
 EMAIL_USER=connect.atspeaks@gmail.com
@@ -238,7 +238,7 @@ After local testing works:
      ```
      EMAIL_USER=connect.atspeaks@gmail.com
      EMAIL_PASS=your_16_char_app_password
-     MONGODB_URI=your_mongodb_uri
+     MONGO_URI=your_MONGO_URI
      NODE_ENV=production
      ```
 

@@ -35,7 +35,7 @@ This project has TWO parts:
 ## Environment Variables
 
 Make sure these are set in Vercel Dashboard:
-- `MONGODB_URI` or `MONGO_URI` - Your MongoDB connection string
+- `MONGO_URI` or `MONGO_URI` - Your MongoDB connection string
 - `NODE_ENV=production`
 
 ## Troubleshooting

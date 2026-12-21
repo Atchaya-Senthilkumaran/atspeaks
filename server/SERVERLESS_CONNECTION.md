@@ -56,7 +56,7 @@ Request 3 (Warm Start):
 
 Set in Vercel Dashboard:
 - `MONGO_URI`: MongoDB connection string
-- Or `MONGODB_URI`: Alternative environment variable name
+- Or `MONGO_URI`: Alternative environment variable name
 
 ### Connection String Format
 

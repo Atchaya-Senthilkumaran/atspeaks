@@ -106,7 +106,7 @@ If you see:
 ⚠️ MongoDB connection failed on startup
 ```
 
-Then check your `.env` file has correct `MONGODB_URI`.
+Then check your `.env` file has correct `MONGO_URI`.
 
 ### 2. Check Email Configuration
 
@@ -180,7 +180,7 @@ Run through these:
 - [ ] Backend server is running
 - [ ] Frontend is running
 - [ ] `.env` file exists in server/ directory
-- [ ] `.env` has MONGODB_URI, EMAIL_USER, EMAIL_PASS
+- [ ] `.env` has MONGO_URI, EMAIL_USER, EMAIL_PASS
 - [ ] MongoDB connection shows "connected" when server starts
 - [ ] Email test passes (`node test-email.js`)
 - [ ] Events exist in database
